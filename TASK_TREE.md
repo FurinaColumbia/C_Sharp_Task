@@ -6,14 +6,14 @@
 
 ## 〇、工程基础
 
-- [Furina+AI认领] GitHub 仓库与 WPF 项目初始化
-- [Furina+AI认领] WPF UI 组件库与全局样式配置
-- [Furina+AI认领] MVVM 架构、导航框架与公共接口
+- [Furina+AI完成] GitHub 仓库与 WPF 项目初始化
+- [Furina+AI完成] WPF UI 组件库与全局样式配置
+- [Furina+AI完成] MVVM 架构、导航框架与公共接口
 
 ## 一、数据库与业务逻辑
 
 - [ ] SQLite 数据库
-    - [Furina+AI认领] 数据实体及数据表设计（报修单、故障分类、状态历史、设置）
+    - [Furina+AI完成] 数据实体及数据表设计（报修单、故障分类、状态历史、设置）
     - [ ] EF Core 数据访问与数据库初始化
     - [ ] 数据持久化与必要的初始数据
 - [ ] 报修单管理
