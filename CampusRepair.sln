@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CampusRepair", "src\CampusRepair\CampusRepair.csproj", "{D2ED8A9E-0987-4F12-A64B-400A16805373}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CampusRepair.Tests", "tests\CampusRepair.Tests\CampusRepair.Tests.csproj", "{F8638427-581E-46CB-A187-C94D2B555E75}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D2ED8A9E-0987-4F12-A64B-400A16805373}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D2ED8A9E-0987-4F12-A64B-400A16805373}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D2ED8A9E-0987-4F12-A64B-400A16805373}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D2ED8A9E-0987-4F12-A64B-400A16805373}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F8638427-581E-46CB-A187-C94D2B555E75}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F8638427-581E-46CB-A187-C94D2B555E75}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F8638427-581E-46CB-A187-C94D2B555E75}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F8638427-581E-46CB-A187-C94D2B555E75}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
