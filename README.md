@@ -1,34 +1,41 @@
 # 校园报修管理系统（CampusRepair）
 
-三人 C# 课程项目，使用 .NET 10、WPF UI（Fluent Design）、MVVM 和 SQLite / EF Core。规划功能：报修登记、报修单管理、搜索筛选、统计以及 CSV 导出。
+CampusRepair 是一个三人 C# 课程项目，用于在 Windows 上登记、跟进和统计校园报修。客户端使用 .NET 10、WPF UI、CommunityToolkit.Mvvm 和 SQLite / EF Core，数据保存在本机。
 
-当前为后端版本：SQLite 数据库、报修业务、查询统计、主题设置持久化、CSV 导出及演示数据服务已实现；各业务页面仍待前端接入。
+## 功能
 
-## 开发环境与启动
+| 页面 | 可以做什么 |
+| --- | --- |
+| 首页 | 查看报修总量、各状态数量、状态分布、故障分类柱形图和最近待处理报修 |
+| 报修登记 | 填写报修人、联系电话、地点、故障分类、描述和优先级。提交后自动生成报修编号 |
+| 报修管理 | 按编号、报修人、地点或描述搜索，与分类、状态筛选组合使用。支持排序、查看详情、编辑、删除和导出当前结果 |
+| 报修详情 | 按「待处理 → 处理中 → 已完成」更新状态，可加备注并查看流转历史 |
+| 设置 | 切换浅色、深色或跟随系统，查看和复制数据库路径，按需生成 12 条虚构演示记录 |
 
-- Windows 10/11，安装 .NET 10 SDK；使用 Visual Studio 时安装“.NET 桌面开发”工作负载并确认支持 .NET 10。
-- 克隆仓库后，在根目录执行以下命令（首次需要联网还原 NuGet 包）：
+## 使用 Windows 发布包
+
+已验证的发布包为 `CampusRepair-win-x64-890c332.zip`，保存在交付机器的本地 `artifacts/` 目录。拿到 ZIP 后，将其完整解压到 Windows x64 上任意可写目录，再双击解压目录中的 `CampusRepair.exe`。应用与依赖放在一起即可运行，包内自带 .NET 和 WPF 运行时。
+
+首次启动会在 `%LOCALAPPDATA%\CampusRepair\campus_repair.db` 创建数据库，并初始化水电、家具门窗、灯具电路、电子设备、其他五个故障分类。报修列表初始为空。需要展示流程时，可在「设置」中生成演示数据。后续启动继续读取该 Windows 用户的数据。
+
+从源码构建发布包，可按[发布与验收步骤](docs/DEVELOPMENT.md#发布与验收)操作。
+
+## 从源码构建、测试和运行
+
+使用 Windows 和 .NET 10 SDK。若使用 Visual Studio，请安装「.NET 桌面开发」工作负载。首次还原需要访问 NuGet 或使用已配置的可用包源。以下命令从仓库根目录运行。
 
 ```powershell
 dotnet restore CampusRepair.sln
-dotnet build CampusRepair.sln
-dotnet test CampusRepair.sln
-dotnet run --project src/CampusRepair/CampusRepair.csproj
+dotnet build CampusRepair.sln --configuration Release --no-restore
+dotnet test CampusRepair.sln --configuration Release --no-build
+dotnet run --project src/CampusRepair/CampusRepair.csproj --configuration Release --no-build
 ```
 
-也可以双击 `CampusRepair.sln`，将 CampusRepair 设为启动项目后运行。
+也可以打开 `CampusRepair.sln`，将 CampusRepair 设为启动项目。发布版验收时构建为 0 错误、0 警告，25 项自动化测试通过。Windows 实机验收结果见[开发文档](docs/DEVELOPMENT.md#验证记录)。
 
-## 协作方式
+## 项目文档
 
-开发前请先同步 main 并阅读 [TASK_TREE.md](TASK_TREE.md)。先认领并成功推送，再开发对应功能；完成后附上基本验证结果并更新任务状态。可以在任务分支开发，合入 main 后再标为完成。
-
-## 目录结构
-
-- `src/CampusRepair/`：WPF 主项目，按 Models、Data、Services、ViewModels、Views 等组织。
-- `tests/CampusRepair.Tests/`：xUnit 测试项目。
-- `docs/`：开发文档、架构图、演示和答辩材料。
-- `AGENTS.md`：AI 协作者的基本规则。
-
-运行时数据库约定为 `%LOCALAPPDATA%\CampusRepair\campus_repair.db`，不会提交至仓库；演示请使用虚构报修数据。
-
-首次启动数据库自动创建并初始化五个故障分类；不默认插入任何报修记录。开发者请参考 [开发文档](docs/DEVELOPMENT.md) 中的服务接口与调用约定。
+- `src/CampusRepair/` 是 WPF 客户端和本地业务服务。
+- `tests/CampusRepair.Tests/` 是 xUnit 测试项目。
+- [开发文档](docs/DEVELOPMENT.md)包含架构、数据与接口约定、发布步骤及问题处理记录。
+- [任务树](TASK_TREE.md)记录协作进度。开发前同步远程 `main`，认领并推送后开始工作，完成后记录验证结果。
