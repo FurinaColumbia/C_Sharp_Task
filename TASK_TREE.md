@@ -67,7 +67,7 @@ Windows 发布验证（`890c332`）：Release 构建 0 错误、0 警告，25 �
 - [ ] 软件演示视频
 - [Furina完成] 开发文档（见 [DEVELOPMENT.md](docs/DEVELOPMENT.md)）
 - [Furina完成] README（见 [README.md](README.md)）
-- [Furina认领] 系统架构图
+- [Furina完成] 系统架构图（见 [SVG](docs/architecture/campusrepair-architecture.svg)）
 - [ ] 答辩 PPT（整合系统架构图、演示视频及项目介绍）
 
 ## 简单协作约定
