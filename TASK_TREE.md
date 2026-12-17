@@ -65,8 +65,8 @@ Windows 发布验证（`890c332`）：Release 构建 0 错误、0 警告，25 �
 ## 五、课程材料
 
 - [ ] 软件演示视频
-- [Furina认领] 开发文档
-- [Furina认领] README
+- [Furina完成] 开发文档（见 [DEVELOPMENT.md](docs/DEVELOPMENT.md)）
+- [Furina完成] README（见 [README.md](README.md)）
 - [ ] 系统架构图
 - [ ] 答辩 PPT（整合系统架构图、演示视频及项目介绍）
 
