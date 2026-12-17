@@ -13,7 +13,7 @@ namespace CampusRepair.Tests;
 
 public sealed class BackendTests
 {
-    private sealed class TestDatabase : IDisposable
+    internal sealed class TestDatabase : IDisposable
     {
         private readonly string _directory = Path.Combine(Path.GetTempPath(), "CampusRepairTests", Guid.NewGuid().ToString("N"));
         public string FilePath => Path.Combine(_directory, "repair.db");

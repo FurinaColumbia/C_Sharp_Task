@@ -115,7 +115,7 @@
                              Visibility="{Binding HasOrders, Converter={StaticResource BoolToVisibilityConverter}}">
                         <ui:DataGrid.Columns>
                             <DataGridTextColumn Header="编号" Binding="{Binding Number}" Width="180" />
-                            <DataGridTextColumn Header="报修人" Binding="{Binding ReporterName}" Width="100" />
+                            <DataGridTextColumn Header="报修人" Binding="{Binding ReporterName}" Width="145" />
                             <DataGridTextColumn Header="地点" Binding="{Binding Location}" Width="*" MinWidth="140" />
                             <DataGridTextColumn Header="分类" Binding="{Binding Category.Name}" Width="110" />
 
@@ -141,7 +141,7 @@
 
                             <DataGridTextColumn Header="登记时间"
                                                 Binding="{Binding CreatedAtUtc, Converter={StaticResource UtcToLocalConverter}}"
-                                                Width="140" />
+                                                Width="180" />
 
                             <DataGridTemplateColumn Header="操作" Width="160">
                                 <DataGridTemplateColumn.CellTemplate>
