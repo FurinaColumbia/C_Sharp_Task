@@ -4,33 +4,34 @@
   <desc id="diagram-description">Windows 桌面客户端。WPF 视图通过绑定和命令调用 ViewModel，ViewModel 通过服务接口处理报修、统计、设置、CSV 导出和演示数据。报修、统计、设置和演示数据服务通过 EF Core 访问本机 SQLite，CSV 导出复用报修查询并写入用户选择的文件。App.xaml.cs 注册依赖并初始化应用，Presentation 层提供导航、对话框、主题和数据变更通知。</desc>
   <defs>
     <style>
-      text { font-family: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; fill: #172940; }
+      text { font-family: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; fill: #000000; }
       .title { font-size: 47px; font-weight: 700; letter-spacing: -0.65px; }
-      .subtitle { font-size: 21px; fill: #4b6175; }
+      .subtitle { font-size: 21px; fill-opacity: 0.78; }
       .heading { font-size: 26px; font-weight: 700; }
       .label { font-size: 20px; font-weight: 700; }
-      .body { font-size: 18px; fill: #40566b; }
-      .small { font-size: 16px; fill: #40566b; }
-      .tag { font-size: 16px; font-weight: 700; fill: #176d68; letter-spacing: 0.4px; }
-      .step { font-size: 16px; font-weight: 700; fill: #176d68; }
-      .mono { font-family: Consolas, "Liberation Mono", monospace; font-size: 16px; }
-      .card { fill: #ffffff; stroke: #cbd9e6; }
-      .tile { fill: #f0f6fb; }
-      .flow { fill: none; stroke: #247c76; stroke-width: 2.5; marker-end: url(#arrow); }
-      .support { fill: none; stroke: #7a8fa2; stroke-width: 2; stroke-dasharray: 5 5; }
+      .body { font-size: 18px; fill-opacity: 0.82; }
+      .small { font-size: 16px; fill-opacity: 0.8; }
+      .tag { font-size: 16px; font-weight: 700; fill: #0064ff; letter-spacing: 0.4px; }
+      .step { font-size: 16px; font-weight: 700; fill: #0064ff; }
+      .mono { font-family: Consolas, "Liberation Mono", monospace; font-size: 16px; fill: #0064ff; }
+      .card { fill: #ffffff; stroke: #000000; stroke-opacity: 0.26; }
+      .tile { fill: #0064ff; fill-opacity: 0.065; }
+      .flow { fill: none; stroke: #0064ff; stroke-width: 2.5; marker-end: url(#arrow); }
+      .support { fill: none; stroke: #000000; stroke-opacity: 0.65; stroke-width: 2; stroke-dasharray: 5 5; }
+      .on-black { fill: #ffffff; fill-opacity: 1; }
     </style>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0 0L10 5L0 10Z" fill="#247c76"/>
+      <path d="M0 0L10 5L0 10Z" fill="#0064ff"/>
     </marker>
   </defs>
 
-  <rect width="1600" height="900" fill="#eef4f8"/>
-  <path d="M0 0H1600V8H0Z" fill="#18746d"/>
+  <rect width="1600" height="900" fill="#ffffff"/>
+  <path d="M0 0H1600V8H0Z" fill="#0064ff"/>
 
   <g>
     <text class="title" x="64" y="83">校园报修管理系统</text>
     <text class="subtitle" x="66" y="119">CampusRepair · 系统架构</text>
-    <rect x="1282" y="64" width="254" height="42" rx="21" fill="#deeeeb"/>
+    <rect x="1282" y="64" width="254" height="42" rx="21" fill="#0064ff" fill-opacity="0.065"/>
     <text class="tag" x="1409" y="91" text-anchor="middle">Windows 桌面应用 · .NET 10</text>
   </g>
 
@@ -97,18 +98,18 @@
     <text class="body" x="88" y="789">应用初次启动时初始化本地数据库</text>
 
     <path class="flow" d="M499 750H556"/>
-    <rect x="556" y="685" width="516" height="129" rx="18" fill="#e7f3ef" stroke="#b4d8d1"/>
+    <rect x="556" y="685" width="516" height="129" rx="18" fill="#0064ff" fill-opacity="0.055" stroke="#0064ff" stroke-opacity="0.7"/>
     <text class="heading" x="580" y="724">本机 SQLite</text>
     <text class="body" x="580" y="757">报修单 · 故障分类 · 状态历史 · 应用设置</text>
-    <text class="mono" x="580" y="787" fill="#176d68">%LOCALAPPDATA%\CampusRepair\campus_repair.db</text>
+    <text class="mono" x="580" y="787">%LOCALAPPDATA%\CampusRepair\campus_repair.db</text>
   </g>
 
   <g aria-label="启动与跨层组件">
-    <rect x="1120" y="152" width="416" height="148" rx="18" fill="#1b3249"/>
-    <text class="tag" x="1144" y="184" style="fill:#a7ded1">启动与依赖注入</text>
-    <text class="heading" x="1144" y="221" style="fill:#ffffff">App.xaml.cs</text>
-    <text class="body" x="1144" y="253" style="fill:#e2edf6">注册视图、ViewModel 和服务</text>
-    <text class="body" x="1144" y="279" style="fill:#e2edf6">初始化数据库，恢复主题并打开主窗口</text>
+    <rect x="1120" y="152" width="416" height="148" rx="18" fill="#000000"/>
+    <text class="tag on-black" x="1144" y="184">启动与依赖注入</text>
+    <text class="heading on-black" x="1144" y="221">App.xaml.cs</text>
+    <text class="body on-black" x="1144" y="253">注册视图、ViewModel 和服务</text>
+    <text class="body on-black" x="1144" y="279">初始化数据库，恢复主题并打开主窗口</text>
 
     <path class="support" d="M1072 392H1120"/>
     <rect class="card" x="1120" y="340" width="416" height="177" rx="18"/>
@@ -131,7 +132,7 @@
   </g>
 
   <g aria-label="图例">
-    <path d="M64 844H1536" stroke="#cbd9e6"/>
+    <path d="M64 844H1536" stroke="#000000" stroke-opacity="0.26"/>
     <path class="flow" d="M66 867H100"/>
     <text class="small" x="112" y="873">调用或数据流</text>
     <path class="support" d="M256 867H290"/>
