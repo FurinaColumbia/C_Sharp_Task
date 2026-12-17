@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900"
+     role="img" aria-labelledby="diagram-title diagram-description" xml:lang="zh-CN">
+  <title id="diagram-title">CampusRepair 校园报修管理系统架构图</title>
+  <desc id="diagram-description">Windows 桌面客户端。WPF 视图通过绑定和命令调用 ViewModel，ViewModel 通过服务接口处理报修、统计、设置、CSV 导出和演示数据。报修、统计、设置和演示数据服务通过 EF Core 访问本机 SQLite，CSV 导出复用报修查询并写入用户选择的文件。App.xaml.cs 注册依赖并初始化应用，Presentation 层提供导航、对话框、主题和数据变更通知。</desc>
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; fill: #172940; }
+      .title { font-size: 47px; font-weight: 700; letter-spacing: -0.65px; }
+      .subtitle { font-size: 21px; fill: #4b6175; }
+      .heading { font-size: 26px; font-weight: 700; }
+      .label { font-size: 20px; font-weight: 700; }
+      .body { font-size: 18px; fill: #40566b; }
+      .small { font-size: 16px; fill: #40566b; }
+      .tag { font-size: 16px; font-weight: 700; fill: #176d68; letter-spacing: 0.4px; }
+      .step { font-size: 16px; font-weight: 700; fill: #176d68; }
+      .mono { font-family: Consolas, "Liberation Mono", monospace; font-size: 16px; }
+      .card { fill: #ffffff; stroke: #cbd9e6; }
+      .tile { fill: #f0f6fb; }
+      .flow { fill: none; stroke: #247c76; stroke-width: 2.5; marker-end: url(#arrow); }
+      .support { fill: none; stroke: #7a8fa2; stroke-width: 2; stroke-dasharray: 5 5; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#247c76"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="900" fill="#eef4f8"/>
+  <path d="M0 0H1600V8H0Z" fill="#18746d"/>
+
+  <g>
+    <text class="title" x="64" y="83">校园报修管理系统</text>
+    <text class="subtitle" x="66" y="119">CampusRepair · 系统架构</text>
+    <rect x="1282" y="64" width="254" height="42" rx="21" fill="#deeeeb"/>
+    <text class="tag" x="1409" y="91" text-anchor="middle">Windows 桌面应用 · .NET 10</text>
+  </g>
+
+  <g aria-label="WPF 客户端">
+    <rect class="card" x="64" y="152" width="1008" height="148" rx="18"/>
+    <text class="heading" x="88" y="191">视图层</text>
+    <text class="tag" x="190" y="190">WPF UI / XAML</text>
+    <rect class="tile" x="88" y="209" width="224" height="70" rx="10"/>
+    <rect class="tile" x="328" y="209" width="224" height="70" rx="10"/>
+    <rect class="tile" x="568" y="209" width="224" height="70" rx="10"/>
+    <rect class="tile" x="808" y="209" width="240" height="70" rx="10"/>
+    <text class="label" x="104" y="237">首页仪表盘</text>
+    <text class="small" x="104" y="261">状态、分类与待处理概览</text>
+    <text class="label" x="344" y="237">报修登记</text>
+    <text class="small" x="344" y="261">录入、校验和提交</text>
+    <text class="label" x="584" y="237">报修管理</text>
+    <text class="small" x="584" y="261">筛选、详情、编辑与导出</text>
+    <text class="label" x="824" y="237">设置</text>
+    <text class="small" x="824" y="261">主题、库路径和演示数据</text>
+  </g>
+
+  <path class="flow" d="M568 300V340"/>
+  <text class="step" x="592" y="325">数据绑定与命令</text>
+
+  <g aria-label="ViewModel">
+    <rect class="card" x="64" y="340" width="1008" height="104" rx="18"/>
+    <text class="heading" x="88" y="380">ViewModel</text>
+    <text class="tag" x="265" y="378">CommunityToolkit.Mvvm</text>
+    <text class="body" x="88" y="414">管理页面状态与表单校验，执行异步命令，并按数据变更刷新列表和仪表盘。</text>
+  </g>
+
+  <path class="flow" d="M568 444V484"/>
+  <text class="step" x="592" y="469">调用服务接口</text>
+
+  <g aria-label="业务服务">
+    <rect class="card" x="64" y="484" width="1008" height="151" rx="18"/>
+    <text class="heading" x="88" y="523">业务服务层</text>
+    <text class="tag" x="244" y="522">Services / Contracts</text>
+    <rect class="tile" x="88" y="542" width="204" height="72" rx="10"/>
+    <rect class="tile" x="304" y="542" width="168" height="72" rx="10"/>
+    <rect class="tile" x="484" y="542" width="168" height="72" rx="10"/>
+    <rect class="tile" x="664" y="542" width="182" height="72" rx="10"/>
+    <rect class="tile" x="858" y="542" width="190" height="72" rx="10"/>
+    <text class="label" x="102" y="570">报修单</text>
+    <text class="small" x="102" y="594">增删改查、状态与历史</text>
+    <text class="label" x="318" y="570">统计</text>
+    <text class="small" x="318" y="594">状态和分类汇总</text>
+    <text class="label" x="498" y="570">设置</text>
+    <text class="small" x="498" y="594">持久化主题偏好</text>
+    <text class="label" x="678" y="570">演示数据</text>
+    <text class="small" x="678" y="594">补齐缺失的演示单</text>
+    <text class="label" x="872" y="570">CSV 导出</text>
+    <text class="small" x="872" y="594">复用当前报修查询</text>
+  </g>
+
+  <path class="flow" d="M278 635V685"/>
+  <text class="step" x="300" y="663">创建短生命周期上下文</text>
+
+  <g aria-label="数据访问与本机 SQLite">
+    <rect class="card" x="64" y="685" width="435" height="129" rx="18"/>
+    <text class="heading" x="88" y="724">数据访问层</text>
+    <text class="tag" x="244" y="723">EF Core</text>
+    <text class="body" x="88" y="759">通过 IDbContextFactory 创建上下文</text>
+    <text class="body" x="88" y="789">应用初次启动时初始化本地数据库</text>
+
+    <path class="flow" d="M499 750H556"/>
+    <rect x="556" y="685" width="516" height="129" rx="18" fill="#e7f3ef" stroke="#b4d8d1"/>
+    <text class="heading" x="580" y="724">本机 SQLite</text>
+    <text class="body" x="580" y="757">报修单 · 故障分类 · 状态历史 · 应用设置</text>
+    <text class="mono" x="580" y="787" fill="#176d68">%LOCALAPPDATA%\CampusRepair\campus_repair.db</text>
+  </g>
+
+  <g aria-label="启动与跨层组件">
+    <rect x="1120" y="152" width="416" height="148" rx="18" fill="#1b3249"/>
+    <text class="tag" x="1144" y="184" style="fill:#a7ded1">启动与依赖注入</text>
+    <text class="heading" x="1144" y="221" style="fill:#ffffff">App.xaml.cs</text>
+    <text class="body" x="1144" y="253" style="fill:#e2edf6">注册视图、ViewModel 和服务</text>
+    <text class="body" x="1144" y="279" style="fill:#e2edf6">初始化数据库，恢复主题并打开主窗口</text>
+
+    <path class="support" d="M1072 392H1120"/>
+    <rect class="card" x="1120" y="340" width="416" height="177" rx="18"/>
+    <text class="heading" x="1144" y="380">界面基础设施</text>
+    <text class="tag" x="1144" y="409">Presentation</text>
+    <text class="body" x="1144" y="443">导航、主题切换和 Snackbar 提示</text>
+    <text class="body" x="1144" y="470">确认框、详情／编辑模态浮层</text>
+    <text class="body" x="1144" y="496">文件保存对话框和数据变更通知</text>
+
+    <path class="flow" d="M1072 578H1120"/>
+    <rect class="card" x="1120" y="542" width="416" height="93" rx="18"/>
+    <text class="heading" x="1144" y="577">CSV 文件</text>
+    <text class="body" x="1144" y="606">按当前筛选和排序写入用户选定位置</text>
+
+    <rect class="card" x="1120" y="685" width="416" height="129" rx="18"/>
+    <text class="heading" x="1144" y="724">共享模型</text>
+    <text class="tag" x="1275" y="723">Models</text>
+    <text class="body" x="1144" y="757">报修单、分类、历史和设置实体</text>
+    <text class="body" x="1144" y="789">状态、优先级和主题枚举</text>
+  </g>
+
+  <g aria-label="图例">
+    <path d="M64 844H1536" stroke="#cbd9e6"/>
+    <path class="flow" d="M66 867H100"/>
+    <text class="small" x="112" y="873">调用或数据流</text>
+    <path class="support" d="M256 867H290"/>
+    <text class="small" x="302" y="873">界面支持</text>
+  </g>
+</svg>
