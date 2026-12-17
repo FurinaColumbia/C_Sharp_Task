@@ -1,10 +1,105 @@
 <Page x:Class="CampusRepair.Views.Pages.SettingsPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
       Title="设置">
-    <StackPanel Margin="32" VerticalAlignment="Top">
-        <TextBlock Text="{Binding Title}" Style="{StaticResource PageTitleStyle}" />
-        <TextBlock Text="此功能尚未开发。"
-                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-    </StackPanel>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <Grid Margin="32,24,32,32">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Row="0" Margin="0,0,0,20">
+                <TextBlock Text="{Binding Title}" Style="{StaticResource PageTitleStyle}" />
+                <TextBlock Text="{Binding Subtitle}" Style="{StaticResource PageSubtitleStyle}" />
+            </StackPanel>
+
+            <ui:InfoBar Grid.Row="1"
+                        Margin="0,0,0,16"
+                        Severity="Error"
+                        Title="设置读取失败"
+                        Message="{Binding ErrorMessage}"
+                        IsClosable="False"
+                        Visibility="{Binding HasError, Converter={StaticResource BoolToVisibilityConverter}}" />
+
+            <!-- 外观 -->
+            <ui:Card Grid.Row="2" Padding="24" Margin="0,0,0,16" MaxWidth="880" HorizontalAlignment="Left">
+                <StackPanel>
+                    <TextBlock Text="外观" Style="{StaticResource SectionTitleStyle}" />
+                    <TextBlock Text="选择界面主题，立即生效并保存" Style="{StaticResource SectionCaptionStyle}" Margin="0,2,0,16" />
+
+                    <ItemsControl ItemsSource="{Binding ThemeOptions}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel Orientation="Horizontal" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <ui:Button Content="{Binding Text}"
+                                           Margin="0,0,12,8"
+                                           MinWidth="110"
+                                           Command="{Binding DataContext.SelectThemeCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                           CommandParameter="{Binding}">
+                                    <ui:Button.Appearance>
+                                        <MultiBinding Converter="{StaticResource OptionSelectionAppearanceConverter}">
+                                            <Binding />
+                                            <Binding Path="DataContext.SelectedTheme" RelativeSource="{RelativeSource AncestorType=Page}" />
+                                        </MultiBinding>
+                                    </ui:Button.Appearance>
+                                </ui:Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </ui:Card>
+
+            <!-- 数据 -->
+            <ui:Card Grid.Row="3" Padding="24" MaxWidth="880" HorizontalAlignment="Left">
+                <StackPanel>
+                    <TextBlock Text="数据" Style="{StaticResource SectionTitleStyle}" />
+                    <TextBlock Text="本地 SQLite 数据库位置与演示数据" Style="{StaticResource SectionCaptionStyle}" Margin="0,2,0,16" />
+
+                    <TextBlock Text="数据库路径" Style="{StaticResource FieldLabelStyle}" />
+                    <Grid Margin="0,0,0,20">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0"
+                                   Text="{Binding DatabaseFilePath}"
+                                   Style="{StaticResource DetailValueStyle}"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,12,0" />
+                        <ui:Button Grid.Column="1"
+                                   Content="复制"
+                                   Appearance="Secondary"
+                                   Icon="{ui:SymbolIcon Copy24}"
+                                   Command="{Binding CopyDatabasePathCommand}"
+                                   VerticalAlignment="Center" />
+                    </Grid>
+
+                    <TextBlock Text="演示数据" Style="{StaticResource FieldLabelStyle}" />
+                    <TextBlock Style="{StaticResource BodyTextStyle}" Margin="0,0,0,12">
+                        补充 12 条虚构报修记录（编号以 DEMO- 开头），不会删除或覆盖已有数据。
+                    </TextBlock>
+                    <StackPanel Orientation="Horizontal">
+                        <ui:Button Content="生成演示数据"
+                                   Appearance="Secondary"
+                                   Icon="{ui:SymbolIcon Database24}"
+                                   Command="{Binding GenerateDemoDataCommand}"
+                                   IsEnabled="{Binding IsGenerating, Converter={StaticResource InverseBooleanConverter}}" />
+                        <ui:ProgressRing Width="20" Height="20"
+                                         Margin="12,0,0,0"
+                                         IsIndeterminate="True"
+                                         VerticalAlignment="Center"
+                                         Visibility="{Binding IsGenerating, Converter={StaticResource BoolToVisibilityConverter}}" />
+                    </StackPanel>
+                </StackPanel>
+            </ui:Card>
+        </Grid>
+    </ScrollViewer>
 </Page>

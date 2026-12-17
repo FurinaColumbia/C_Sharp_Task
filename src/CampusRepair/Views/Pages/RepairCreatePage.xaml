@@ -1,10 +1,54 @@
 <Page x:Class="CampusRepair.Views.Pages.RepairCreatePage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      xmlns:controls="clr-namespace:CampusRepair.Views.Controls"
       Title="报修登记">
-    <StackPanel Margin="32" VerticalAlignment="Top">
-        <TextBlock Text="{Binding Title}" Style="{StaticResource PageTitleStyle}" />
-        <TextBlock Text="此功能尚未开发。"
-                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-    </StackPanel>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <Grid Margin="32,24,32,32">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Row="0" Margin="0,0,0,20">
+                <TextBlock Text="{Binding Title}" Style="{StaticResource PageTitleStyle}" />
+                <TextBlock Text="{Binding Subtitle}" Style="{StaticResource PageSubtitleStyle}" />
+            </StackPanel>
+
+            <ui:InfoBar Grid.Row="1"
+                        Margin="0,0,0,16"
+                        Severity="Error"
+                        Title="分类加载失败"
+                        Message="{Binding ErrorMessage}"
+                        IsClosable="False"
+                        Visibility="{Binding HasError, Converter={StaticResource BoolToVisibilityConverter}}" />
+
+            <ui:Card Grid.Row="2" Padding="24" MaxWidth="880" HorizontalAlignment="Left">
+                <StackPanel>
+                    <controls:RepairFormFields DataContext="{Binding Form}" />
+
+                    <StackPanel Orientation="Horizontal" Margin="0,24,0,0">
+                        <ui:Button Content="提交报修"
+                                   Appearance="Primary"
+                                   Icon="{ui:SymbolIcon Add24}"
+                                   Command="{Binding SubmitCommand}"
+                                   IsEnabled="{Binding IsSubmitting, Converter={StaticResource InverseBooleanConverter}}"
+                                   MinWidth="120" />
+                        <ui:Button Content="清空表单"
+                                   Appearance="Secondary"
+                                   Command="{Binding ClearCommand}"
+                                   Margin="12,0,0,0"
+                                   MinWidth="120" />
+                        <ui:ProgressRing Width="20" Height="20"
+                                         Margin="12,0,0,0"
+                                         IsIndeterminate="True"
+                                         VerticalAlignment="Center"
+                                         Visibility="{Binding IsSubmitting, Converter={StaticResource BoolToVisibilityConverter}}" />
+                    </StackPanel>
+                </StackPanel>
+            </ui:Card>
+        </Grid>
+    </ScrollViewer>
 </Page>

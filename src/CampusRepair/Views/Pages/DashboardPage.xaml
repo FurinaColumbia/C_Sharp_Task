@@ -1,10 +1,231 @@
 <Page x:Class="CampusRepair.Views.Pages.DashboardPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
       Title="首页">
-    <StackPanel Margin="32" VerticalAlignment="Top">
-        <TextBlock Text="{Binding Title}" Style="{StaticResource PageTitleStyle}" />
-        <TextBlock Text="此功能尚未开发。"
-                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-    </StackPanel>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <Grid Margin="32,24,32,32">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- 页头 -->
+            <StackPanel Grid.Row="0" Margin="0,0,0,20">
+                <TextBlock Text="{Binding Title}" Style="{StaticResource PageTitleStyle}" />
+                <TextBlock Text="{Binding Subtitle}" Style="{StaticResource PageSubtitleStyle}" />
+            </StackPanel>
+
+            <!-- 错误提示 -->
+            <ui:InfoBar Grid.Row="1"
+                        Margin="0,0,0,16"
+                        Severity="Error"
+                        Title="数据加载失败"
+                        Message="{Binding ErrorMessage}"
+                        IsClosable="False"
+                        Visibility="{Binding HasError, Converter={StaticResource BoolToVisibilityConverter}}" />
+
+            <!-- 状态数量卡片 -->
+            <UniformGrid Grid.Row="2" Columns="4" Margin="0,0,0,16">
+                <ui:Card Margin="0,0,8,0" Padding="20">
+                    <StackPanel>
+                        <TextBlock Text="总报修数" Style="{StaticResource MetricLabelStyle}" />
+                        <TextBlock Text="{Binding Total}" Style="{StaticResource MetricValueStyle}" Margin="0,8,0,0" />
+                    </StackPanel>
+                </ui:Card>
+                <ui:Card Margin="4,0,4,0" Padding="20">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Border Style="{StaticResource LegendSwatchStyle}"
+                                    Background="{DynamicResource SystemFillColorCautionBrush}"
+                                    Margin="0,0,6,0" />
+                            <TextBlock Text="待处理" Style="{StaticResource MetricLabelStyle}" />
+                        </StackPanel>
+                        <TextBlock Text="{Binding Pending}" Style="{StaticResource MetricValueStyle}" Margin="0,8,0,0" />
+                    </StackPanel>
+                </ui:Card>
+                <ui:Card Margin="4,0,4,0" Padding="20">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Border Style="{StaticResource LegendSwatchStyle}"
+                                    Background="{DynamicResource SystemAccentColorPrimaryBrush}"
+                                    Margin="0,0,6,0" />
+                            <TextBlock Text="处理中" Style="{StaticResource MetricLabelStyle}" />
+                        </StackPanel>
+                        <TextBlock Text="{Binding InProgress}" Style="{StaticResource MetricValueStyle}" Margin="0,8,0,0" />
+                    </StackPanel>
+                </ui:Card>
+                <ui:Card Margin="8,0,0,0" Padding="20">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Border Style="{StaticResource LegendSwatchStyle}"
+                                    Background="{DynamicResource SystemFillColorSuccessBrush}"
+                                    Margin="0,0,6,0" />
+                            <TextBlock Text="已完成" Style="{StaticResource MetricLabelStyle}" />
+                        </StackPanel>
+                        <TextBlock Text="{Binding Completed}" Style="{StaticResource MetricValueStyle}" Margin="0,8,0,0" />
+                    </StackPanel>
+                </ui:Card>
+            </UniformGrid>
+
+            <!-- 图表：状态分布 + 故障分类 -->
+            <Grid Grid.Row="3" Margin="0,0,0,16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" MinWidth="280" />
+                    <ColumnDefinition Width="16" />
+                    <ColumnDefinition Width="*" MinWidth="280" />
+                </Grid.ColumnDefinitions>
+
+                <!-- 状态分布 -->
+                <ui:Card Grid.Column="0" Padding="20">
+                    <StackPanel>
+                        <TextBlock Text="状态分布" Style="{StaticResource SectionTitleStyle}" />
+                        <TextBlock Text="各状态占全部报修的比例" Style="{StaticResource SectionCaptionStyle}" Margin="0,2,0,16" />
+
+                        <TextBlock Text="暂无报修数据" Style="{StaticResource EmptyStateStyle}" Padding="0,24"
+                                   Visibility="{Binding HasNoOrders, Converter={StaticResource BoolToVisibilityConverter}}" />
+
+                        <StackPanel Visibility="{Binding HasOrders, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <!-- 分段条：比例通过星号列宽自适应容器宽度 -->
+                            <Grid Height="12" Margin="0,0,0,16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="{Binding PendingRatio, Converter={StaticResource RatioToStarConverter}}" />
+                                    <ColumnDefinition Width="{Binding InProgressRatio, Converter={StaticResource RatioToStarConverter}}" />
+                                    <ColumnDefinition Width="{Binding CompletedRatio, Converter={StaticResource RatioToStarConverter}}" />
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0" Background="{DynamicResource SystemFillColorCautionBrush}" />
+                                <Border Grid.Column="1" Background="{DynamicResource SystemAccentColorPrimaryBrush}" />
+                                <Border Grid.Column="2" Background="{DynamicResource SystemFillColorSuccessBrush}" />
+                            </Grid>
+
+                            <ItemsControl ItemsSource="{Binding StatusSegments}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Margin="0,0,0,8">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <Border Grid.Column="0" Style="{StaticResource LegendSwatchStyle}"
+                                                    Background="{Binding BrushKey, Converter={StaticResource BrushKeyConverter}}"
+                                                    Margin="0,0,8,0" />
+                                            <TextBlock Grid.Column="1" Text="{Binding Label}" Style="{StaticResource BodyTextStyle}" />
+                                            <TextBlock Grid.Column="2" Text="{Binding Count}" Style="{StaticResource DetailValueStyle}"
+                                                       Margin="12,0,12,0" />
+                                            <TextBlock Grid.Column="3" Text="{Binding Ratio, StringFormat={}{0:P0}}"
+                                                       Style="{StaticResource SectionCaptionStyle}" MinWidth="40"
+                                                       TextAlignment="Right" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </StackPanel>
+                </ui:Card>
+
+                <!-- 故障分类 -->
+                <ui:Card Grid.Column="2" Padding="20">
+                    <StackPanel>
+                        <TextBlock Text="故障分类分布" Style="{StaticResource SectionTitleStyle}" />
+                        <TextBlock Text="各分类报修数量" Style="{StaticResource SectionCaptionStyle}" Margin="0,2,0,16" />
+
+                        <TextBlock Text="暂无报修数据" Style="{StaticResource EmptyStateStyle}" Padding="0,24"
+                                   Visibility="{Binding HasNoOrders, Converter={StaticResource BoolToVisibilityConverter}}" />
+
+                        <ItemsControl ItemsSource="{Binding CategoryBars}"
+                                      Visibility="{Binding HasOrders, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,0,0,10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" MinWidth="84" />
+                                            <ColumnDefinition Width="12" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{Binding Label}" Style="{StaticResource BodyTextStyle}"
+                                                   VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                        <Grid Grid.Column="2" Height="8" VerticalAlignment="Center">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="{Binding Ratio, Converter={StaticResource RatioToStarConverter}}" />
+                                                <ColumnDefinition Width="{Binding Ratio, Converter={StaticResource RatioToRemainderConverter}}" />
+                                            </Grid.ColumnDefinitions>
+                                            <Border Grid.Column="0" Style="{StaticResource ChartBarStyle}"
+                                                    Background="{DynamicResource SystemAccentColorPrimaryBrush}" />
+                                        </Grid>
+                                        <TextBlock Grid.Column="3" Text="{Binding Count}" Style="{StaticResource DetailValueStyle}"
+                                                   Margin="12,0,0,0" MinWidth="24" TextAlignment="Right"
+                                                   VerticalAlignment="Center" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </ui:Card>
+            </Grid>
+
+            <!-- 最近待处理 -->
+            <ui:Card Grid.Row="4" Padding="20">
+                <StackPanel>
+                    <Grid Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="最近待处理" Style="{StaticResource SectionTitleStyle}" />
+                            <TextBlock Text="按优先级与登记时间排序" Style="{StaticResource SectionCaptionStyle}" Margin="0,2,0,0" />
+                        </StackPanel>
+                        <ui:Button Grid.Column="1"
+                                   Content="查看全部"
+                                   Appearance="Secondary"
+                                   Command="{Binding OpenRepairListCommand}"
+                                   VerticalAlignment="Center" />
+                    </Grid>
+
+                    <TextBlock Text="当前没有待处理的报修单。" Style="{StaticResource EmptyStateStyle}" Padding="0,24"
+                               Visibility="{Binding HasNoRecentPending, Converter={StaticResource BoolToVisibilityConverter}}" />
+
+                    <ItemsControl ItemsSource="{Binding RecentPending}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Padding="0,10" BorderThickness="0,1,0,0"
+                                        BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                                            <TextBlock Text="{Binding Number}" Style="{StaticResource DetailValueStyle}" />
+                                            <TextBlock Style="{StaticResource BodyTextStyle}" Margin="0,2,0,0">
+                                                <Run Text="{Binding ReporterName, Mode=OneWay}" />
+                                                <Run Text=" · " />
+                                                <Run Text="{Binding Location, Mode=OneWay}" />
+                                            </TextBlock>
+                                        </StackPanel>
+                                        <ui:Badge Grid.Column="1"
+                                                  Content="{Binding Priority, Converter={StaticResource PriorityTextConverter}}"
+                                                  Appearance="{Binding Priority, Converter={StaticResource PriorityAppearanceConverter}}"
+                                                  VerticalAlignment="Center"
+                                                  Margin="0,0,12,0" />
+                                        <TextBlock Grid.Column="2"
+                                                   Text="{Binding CreatedAtUtc, Converter={StaticResource UtcToLocalConverter}}"
+                                                   Style="{StaticResource SectionCaptionStyle}"
+                                                   VerticalAlignment="Center" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </ui:Card>
+        </Grid>
+    </ScrollViewer>
 </Page>

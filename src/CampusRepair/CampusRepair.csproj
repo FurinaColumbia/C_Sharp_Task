@@ -7,11 +7,16 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>CampusRepair</RootNamespace>
+    <ApplicationIcon>Assets\CampusRepair.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="WPF-UI" Version="4.3.0" />
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.16" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.16" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- 软件图标作为资源引用，供标题栏使用 -->
+    <Resource Include="Assets\CampusRepair.ico" />
   </ItemGroup>
 </Project>

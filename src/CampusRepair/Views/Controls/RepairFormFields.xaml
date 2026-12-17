@@ -1,0 +1,90 @@
+<UserControl x:Class="CampusRepair.Views.Controls.RepairFormFields"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
+    <StackPanel>
+        <!-- 报修人 / 联系电话 -->
+        <Grid Margin="0,0,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" MinWidth="180" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="*" MinWidth="180" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="报修人" Style="{StaticResource FieldLabelStyle}" />
+                <ui:TextBox Text="{Binding ReporterName, UpdateSourceTrigger=PropertyChanged}"
+                            MaxLength="50"
+                            PlaceholderText="请输入姓名" />
+                <TextBlock Text="{Binding ReporterNameError}"
+                           Style="{StaticResource FieldErrorStyle}"
+                           Visibility="{Binding ReporterNameError, Converter={StaticResource StringToVisibilityConverter}}" />
+            </StackPanel>
+
+            <StackPanel Grid.Column="2">
+                <TextBlock Text="联系电话" Style="{StaticResource FieldLabelStyle}" />
+                <ui:TextBox Text="{Binding Phone, UpdateSourceTrigger=PropertyChanged}"
+                            MaxLength="30"
+                            PlaceholderText="7~15 位数字，可含分隔符" />
+                <TextBlock Text="{Binding PhoneError}"
+                           Style="{StaticResource FieldErrorStyle}"
+                           Visibility="{Binding PhoneError, Converter={StaticResource StringToVisibilityConverter}}" />
+            </StackPanel>
+        </Grid>
+
+        <!-- 报修地点 -->
+        <StackPanel Margin="0,0,0,16">
+            <TextBlock Text="报修地点" Style="{StaticResource FieldLabelStyle}" />
+            <ui:TextBox Text="{Binding Location, UpdateSourceTrigger=PropertyChanged}"
+                        MaxLength="200"
+                        PlaceholderText="例如：3 号宿舍楼 A-101" />
+            <TextBlock Text="{Binding LocationError}"
+                       Style="{StaticResource FieldErrorStyle}"
+                       Visibility="{Binding LocationError, Converter={StaticResource StringToVisibilityConverter}}" />
+        </StackPanel>
+
+        <!-- 故障分类 / 优先级 -->
+        <Grid Margin="0,0,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" MinWidth="180" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="*" MinWidth="180" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="故障分类" Style="{StaticResource FieldLabelStyle}" />
+                <ComboBox ItemsSource="{Binding Categories}"
+                          SelectedItem="{Binding SelectedCategory}"
+                          DisplayMemberPath="Name"
+                          MinHeight="32" />
+                <TextBlock Text="{Binding CategoryError}"
+                           Style="{StaticResource FieldErrorStyle}"
+                           Visibility="{Binding CategoryError, Converter={StaticResource StringToVisibilityConverter}}" />
+            </StackPanel>
+
+            <StackPanel Grid.Column="2">
+                <TextBlock Text="优先级" Style="{StaticResource FieldLabelStyle}" />
+                <ComboBox ItemsSource="{Binding PriorityOptions}"
+                          SelectedItem="{Binding SelectedPriority}"
+                          DisplayMemberPath="Text"
+                          MinHeight="32" />
+            </StackPanel>
+        </Grid>
+
+        <!-- 问题描述 -->
+        <StackPanel>
+            <TextBlock Text="问题描述" Style="{StaticResource FieldLabelStyle}" />
+            <ui:TextBox Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}"
+                        MaxLength="2000"
+                        AcceptsReturn="True"
+                        TextWrapping="Wrap"
+                        VerticalScrollBarVisibility="Auto"
+                        Height="132"
+                        VerticalContentAlignment="Top"
+                        PlaceholderText="请描述故障情况，便于维修人员准备工具和材料" />
+            <TextBlock Text="{Binding DescriptionError}"
+                       Style="{StaticResource FieldErrorStyle}"
+                       Visibility="{Binding DescriptionError, Converter={StaticResource StringToVisibilityConverter}}" />
+        </StackPanel>
+    </StackPanel>
+</UserControl>

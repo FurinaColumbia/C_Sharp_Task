@@ -3,20 +3,30 @@
                  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                  xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
                  xmlns:pages="clr-namespace:CampusRepair.Views.Pages"
+                 xmlns:controls="clr-namespace:CampusRepair.Views.Controls"
                  Title="{Binding ApplicationTitle}"
-                 Width="1120" Height="720"
-                 MinWidth="800" MinHeight="520"
+                 Width="1180" Height="760"
+                 MinWidth="860" MinHeight="560"
                  WindowStartupLocation="CenterScreen"
+                 WindowBackdropType="Auto"
                  ExtendsContentIntoTitleBar="True">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
-        <ui:TitleBar Grid.Row="0" Title="{Binding ApplicationTitle}" />
+
+        <ui:TitleBar Grid.Row="0"
+                     Title="{Binding ApplicationTitle}"
+                     Icon="/Assets/CampusRepair.ico" />
+
         <ui:NavigationView x:Name="RootNavigation"
                            Grid.Row="1"
-                           PaneDisplayMode="Left">
+                           PaneDisplayMode="Left"
+                           OpenPaneLength="220"
+                           IsBackButtonVisible="Collapsed"
+                           IsPaneToggleVisible="True"
+                           TransitionDuration="180">
             <ui:NavigationView.MenuItems>
                 <ui:NavigationViewItem Content="首页"
                                        Icon="{ui:SymbolIcon Home24}"
@@ -25,6 +35,7 @@
                                        Icon="{ui:SymbolIcon Add24}"
                                        TargetPageType="{x:Type pages:RepairCreatePage}" />
                 <ui:NavigationViewItem Content="报修管理"
+                                       Icon="{ui:SymbolIcon Clipboard24}"
                                        TargetPageType="{x:Type pages:RepairListPage}" />
             </ui:NavigationView.MenuItems>
             <ui:NavigationView.FooterMenuItems>
@@ -33,5 +44,15 @@
                                        TargetPageType="{x:Type pages:SettingsPage}" />
             </ui:NavigationView.FooterMenuItems>
         </ui:NavigationView>
+
+        <!-- 操作反馈与简单确认对话框 -->
+        <ui:SnackbarPresenter x:Name="RootSnackbar"
+                              Grid.Row="1"
+                              VerticalAlignment="Bottom"
+                              Margin="0,0,0,24" />
+        <ui:ContentDialogHost x:Name="RootDialogHost" Grid.Row="1" />
+
+        <!-- 详情与编辑使用的模态浮层，覆盖整个窗口 -->
+        <controls:ModalOverlay x:Name="RootModal" Grid.Row="0" Grid.RowSpan="2" />
     </Grid>
 </ui:FluentWindow>
