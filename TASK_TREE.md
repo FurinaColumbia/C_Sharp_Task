@@ -12,19 +12,19 @@
 
 ## 一、数据库与业务逻辑
 
-- [Furina+AI认领] SQLite 数据库
+- [Furina+AI完成] SQLite 数据库
     - [Furina+AI完成] 数据实体及数据表设计（报修单、故障分类、状态历史、设置）
-    - [Furina+AI认领] EF Core 数据访问与数据库初始化
-    - [Furina+AI认领] 数据持久化与必要的初始数据
-- [Furina+AI认领] 报修单管理
-    - [Furina+AI认领] 新增、修改、删除、查看
-    - [Furina+AI认领] 唯一编号、必填项和联系电话校验
-    - [Furina+AI认领] 状态流转（待处理 → 处理中 → 已完成）及历史记录
-    - [Furina+AI认领] 关键词搜索、分类与状态组合筛选
-    - [Furina+AI认领] 时间及优先级排序
-- [Furina+AI认领] 统计
-    - [Furina+AI认领] 待处理、处理中、已完成数量
-    - [Furina+AI认领] 故障分类分布统计
+    - [Furina+AI完成] EF Core 数据访问与数据库初始化
+    - [Furina+AI完成] 数据持久化与必要的初始数据
+- [Furina+AI完成] 报修单管理
+    - [Furina+AI完成] 新增、修改、删除、查看
+    - [Furina+AI完成] 唯一编号、必填项和联系电话校验
+    - [Furina+AI完成] 状态流转（待处理 → 处理中 → 已完成）及历史记录
+    - [Furina+AI完成] 关键词搜索、分类与状态组合筛选
+    - [Furina+AI完成] 时间及优先级排序
+- [Furina+AI完成] 统计
+    - [Furina+AI完成] 待处理、处理中、已完成数量
+    - [Furina+AI完成] 故障分类分布统计
 
 ## 二、客户端界面（WPF UI / Fluent Design）
 
@@ -43,17 +43,17 @@
 ## 三、拓展功能
 
 - [ ] CSV 导出（支持当前筛选结果）
-    - [Furina+AI认领] CSV 导出服务
+    - [Furina+AI完成] CSV 导出服务
     - [ ] 导出入口和保存文件交互
 - [ ] 演示数据生成
-    - [Furina+AI认领] 演示数据生成服务
+    - [Furina+AI完成] 演示数据生成服务
     - [ ] 演示数据生成入口和确认交互
 
 ## 四、测试与交付
 
-- [Furina+AI认领] 报修登记、编辑、删除、状态流转测试
-- [Furina+AI认领] SQLite 持久化测试（重启后数据保留）
-- [Furina+AI认领] 搜索筛选、统计及拓展服务测试
+- [Furina+AI完成] 报修登记、编辑、删除、状态流转测试
+- [Furina+AI完成] SQLite 持久化测试（重启后数据保留）
+- [Furina+AI完成] 搜索筛选、统计及拓展服务测试
 - [ ] 界面交互测试
 - [ ] 缺陷修复与整体联调
 - [ ] Windows 软件发布与独立运行验证
