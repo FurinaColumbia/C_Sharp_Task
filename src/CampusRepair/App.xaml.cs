@@ -1,4 +1,6 @@
 using System.Windows;
+using CampusRepair.Data;
+using CampusRepair.Services;
 using CampusRepair.ViewModels;
 using CampusRepair.Views.Pages;
 using CampusRepair.Views.Windows;
@@ -27,8 +29,18 @@ public partial class App : Application
         services.AddTransient<SettingsPage>();
         services.AddTransient<SettingsViewModel>();
 
-        // 数据库和业务服务由对应任务负责人在此注册。
+        services.AddCampusRepairBackend();
         _services = services.BuildServiceProvider();
+        try
+        {
+            _services.GetRequiredService<DatabaseInitializer>().Initialize();
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show($"无法初始化本地数据库：{ex.Message}", "启动失败", MessageBoxButton.OK, MessageBoxImage.Error);
+            Shutdown(1);
+            return;
+        }
         MainWindow = _services.GetRequiredService<MainWindow>();
         MainWindow.Show();
     }

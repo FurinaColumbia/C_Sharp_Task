@@ -2,7 +2,7 @@
 
 三人 C# 课程项目，使用 .NET 10、WPF UI（Fluent Design）、MVVM 和 SQLite / EF Core。规划功能：报修登记、报修单管理、搜索筛选、统计以及 CSV 导出。
 
-当前为工程基础版本：主窗口和导航页面为开发占位，SQLite 业务访问及各项业务功能尚待实现。
+当前为后端版本：SQLite 数据库、报修业务、查询统计、主题设置持久化、CSV 导出及演示数据服务已实现；各业务页面仍待前端接入。
 
 ## 开发环境与启动
 
@@ -30,3 +30,5 @@ dotnet run --project src/CampusRepair/CampusRepair.csproj
 - `AGENTS.md`：AI 协作者的基本规则。
 
 运行时数据库约定为 `%LOCALAPPDATA%\CampusRepair\campus_repair.db`，不会提交至仓库；演示请使用虚构报修数据。
+
+首次启动数据库自动创建并初始化五个故障分类；不默认插入任何报修记录。开发者请参考 [开发文档](docs/DEVELOPMENT.md) 中的服务接口与调用约定。
